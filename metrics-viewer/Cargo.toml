@@ -1,0 +1,15 @@
+[package]
+name = "metrics-viewer"
+version = "0.1.0"
+edition = "2021"
+description = "Egui viewer for socket benchmark metrics (latency, datarate by priority)"
+
+[[bin]]
+name = "metrics-viewer"
+path = "src/main.rs"
+
+[dependencies]
+socket-bench-protocol = { path = "../protocol" }
+bincode = "1.3"
+eframe = { version = "0.29", default-features = true }
+egui = "0.29"

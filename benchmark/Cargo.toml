@@ -1,0 +1,25 @@
+[package]
+name = "socket-benchmark"
+version = "0.1.0"
+edition = "2021"
+description = "Benchmark tool for socket reading strategies with priority-aware latency and datarate metrics"
+license = "MIT"
+
+[[bin]]
+name = "socket-benchmark"
+path = "src/main.rs"
+
+[dependencies]
+socket-bench-protocol = { path = "../protocol" }
+tokio = { version = "1", features = ["net", "time", "sync", "rt-multi-thread"] }
+mio = { version = "0.8", features = ["net", "os-poll"] }
+nix = { version = "0.28", default-features = false, features = ["net", "time"] }
+libc = "0.2"
+clap = { version = "4", features = ["derive"] }
+anyhow = "1.0"
+thiserror = "1.0"
+rand = "0.8"
+bincode = "1.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix = { version = "0.28", default-features = false, features = ["net", "time", "socket", "uio", "event"] }

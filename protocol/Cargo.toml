@@ -1,0 +1,11 @@
+[package]
+name = "socket-bench-protocol"
+version = "0.1.0"
+edition = "2021"
+description = "Shared protocol and types for socket benchmark and metrics viewer"
+license = "MIT"
+repository = ""
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"
